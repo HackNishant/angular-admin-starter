@@ -1,0 +1,30 @@
+%% Mermaid source for the app shell. View in GitHub or an editor Mermaid preview.
+flowchart TB
+  subgraph browser [Browser]
+    AppModule[AppModule]
+    Routing[AppRoutingModule]
+    Shared[SharedModule]
+    AppRoot[AppComponent + router-outlet]
+    Layout[AdminLayoutComponent]
+    Dash[DashboardComponent]
+    Users[UsersComponent]
+    Settings[SettingsComponent]
+    UsersSvc[UsersService mock data]
+  end
+
+  AppModule --> Routing
+  AppModule --> Shared
+  AppModule --> AppRoot
+  AppModule --> Layout
+  AppModule --> Dash
+  AppModule --> Users
+  AppModule --> Settings
+
+  Routing -->|/admin/* child routes| Layout
+  Layout --> Dash
+  Layout --> Users
+  Layout --> Settings
+
+  Users --> UsersSvc
+  Shared -->|exports| Loading[LoadingComponent]
+  Shared -->|exports| Empty[EmptyStateComponent]
