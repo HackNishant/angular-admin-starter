@@ -1,0 +1,9 @@
+<nav class="ui-crumb" aria-label="Breadcrumb" *ngIf="items.length">
+  <ol class="ui-crumb__list">
+    <li class="ui-crumb__item" *ngFor="let item of items; let last = last">
+      <a *ngIf="!last" [routerLink]="item.link" class="ui-crumb__link">{{ item.label }}</a>
+      <span *ngIf="last" class="ui-crumb__current" aria-current="page">{{ item.label }}</span>
+      <span class="ui-crumb__sep" *ngIf="!last" aria-hidden="true">/</span>
+    </li>
+  </ol>
+</nav>

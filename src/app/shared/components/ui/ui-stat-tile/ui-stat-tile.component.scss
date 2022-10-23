@@ -1,0 +1,28 @@
+.ui-stat {
+  border: 1px solid var(--app-border);
+  border-radius: var(--ui-radius);
+  padding: 0.85rem 1rem;
+  background: var(--app-surface);
+  box-shadow: var(--ui-shadow);
+  min-height: 5.25rem;
+}
+
+.ui-stat__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-muted);
+  margin-bottom: 0.35rem;
+}
+
+.ui-stat__value {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ui-stat__hint {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--app-muted);
+}

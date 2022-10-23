@@ -1,0 +1,11 @@
+<div class="ui-page-ctrl" *ngIf="total > 0">
+  <span class="ui-page-ctrl__meta">Showing {{ start }}–{{ end }} of {{ total }}</span>
+  <div class="ui-page-ctrl__btns">
+    <button type="button" appUiButton variant="ghost" size="sm" (click)="prev()" [disabled]="!canPrev">
+      Prev
+    </button>
+    <button type="button" appUiButton variant="ghost" size="sm" (click)="next()" [disabled]="!canNext">
+      Next
+    </button>
+  </div>
+</div>

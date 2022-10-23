@@ -1,0 +1,9 @@
+<header class="ui-page-head">
+  <div class="ui-page-head__text">
+    <h1 class="ui-page-head__title">{{ title }}</h1>
+    <p class="ui-page-head__sub" *ngIf="subtitle">{{ subtitle }}</p>
+  </div>
+  <div class="ui-page-head__actions">
+    <ng-content select="[uiPageActions]"></ng-content>
+  </div>
+</header>

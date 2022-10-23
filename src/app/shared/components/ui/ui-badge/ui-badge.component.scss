@@ -1,0 +1,47 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.2;
+}
+
+.ui-badge__text {
+  line-height: 1.2;
+}
+
+:host(.ui-badge--neutral) {
+  background: var(--app-surface-alt);
+  color: var(--app-muted);
+  border-color: var(--app-border);
+}
+
+:host(.ui-badge--success) {
+  background: var(--ui-success-bg);
+  color: var(--ui-success-text);
+  border-color: var(--ui-success-border);
+}
+
+:host(.ui-badge--warning) {
+  background: var(--ui-warning-bg);
+  color: var(--ui-warning-text);
+  border-color: var(--ui-warning-border);
+}
+
+:host(.ui-badge--danger) {
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-text);
+  border-color: var(--ui-danger-border);
+}
+
+:host(.ui-badge--info) {
+  background: var(--ui-info-bg);
+  color: var(--ui-info-text);
+  border-color: var(--ui-info-border);
+}

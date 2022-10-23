@@ -1,0 +1,53 @@
+.ui-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  background: var(--app-surface);
+}
+
+.ui-tabs__btn {
+  position: relative;
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-right: 1px solid var(--app-border);
+  background: transparent;
+  cursor: pointer;
+  color: var(--app-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ui-tabs__btn:last-child {
+  border-right: none;
+}
+
+.ui-tabs__btn:hover {
+  background: var(--app-surface-alt);
+  color: var(--app-text);
+}
+
+.ui-tabs__btn--active {
+  background: var(--app-surface-alt);
+  color: var(--app-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--app-accent);
+}
+
+.ui-tabs__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  background: var(--app-border);
+  color: var(--app-text);
+}
+
+.ui-tabs__btn--active .ui-tabs__badge {
+  background: #dbeafe;
+  color: var(--app-accent);
+}

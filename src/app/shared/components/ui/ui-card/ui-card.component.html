@@ -1,0 +1,11 @@
+<section class="ui-card" [class.ui-card--flush]="!padded">
+  <header class="ui-card__head" *ngIf="title">
+    <h2 class="ui-card__title">{{ title }}</h2>
+    <div class="ui-card__actions">
+      <ng-content select="[uiCardActions]"></ng-content>
+    </div>
+  </header>
+  <div class="ui-card__body">
+    <ng-content></ng-content>
+  </div>
+</section>

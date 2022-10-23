@@ -1,0 +1,14 @@
+<div class="ui-tabs" role="tablist">
+  <button
+    type="button"
+    class="ui-tabs__btn"
+    *ngFor="let t of tabs"
+    [class.ui-tabs__btn--active]="t.id === activeId"
+    (click)="select(t.id)"
+    role="tab"
+    [attr.aria-selected]="t.id === activeId"
+  >
+    {{ t.label }}
+    <span class="ui-tabs__badge" *ngIf="t.badge">{{ t.badge }}</span>
+  </button>
+</div>

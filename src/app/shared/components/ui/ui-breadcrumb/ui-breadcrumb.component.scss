@@ -1,0 +1,40 @@
+.ui-crumb {
+  margin-bottom: 0.85rem;
+}
+
+.ui-crumb__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.35rem;
+  font-size: 0.82rem;
+  color: var(--app-muted);
+}
+
+.ui-crumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ui-crumb__link {
+  color: var(--app-accent);
+  text-decoration: none;
+}
+
+.ui-crumb__link:hover {
+  text-decoration: underline;
+}
+
+.ui-crumb__current {
+  color: var(--app-text);
+  font-weight: 500;
+}
+
+.ui-crumb__sep {
+  color: var(--app-border);
+  user-select: none;
+}

@@ -1,0 +1,41 @@
+.ui-card {
+  border: 1px solid var(--app-border);
+  border-radius: var(--ui-radius);
+  background: var(--app-surface);
+  box-shadow: var(--ui-shadow-card);
+}
+
+.ui-card--flush .ui-card__body {
+  padding: 0;
+}
+
+.ui-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--app-border);
+  background: linear-gradient(to bottom, #fff, var(--app-surface-alt));
+}
+
+.ui-card__title {
+  margin: 0;
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ui-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.ui-card__body {
+  padding: 1rem;
+}
+
+.ui-card--flush .ui-card__head + .ui-card__body {
+  padding-top: 0;
+}

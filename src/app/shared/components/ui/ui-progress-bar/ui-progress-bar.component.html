@@ -1,0 +1,9 @@
+<div class="ui-progress">
+  <div class="ui-progress__head" *ngIf="label">
+    <span class="ui-progress__label">{{ label }}</span>
+    <span class="ui-progress__pct">{{ clamped }}%</span>
+  </div>
+  <div class="ui-progress__track" role="progressbar" [attr.aria-valuenow]="clamped" aria-valuemin="0" aria-valuemax="100">
+    <div class="ui-progress__fill" [style.width.%]="clamped"></div>
+  </div>
+</div>

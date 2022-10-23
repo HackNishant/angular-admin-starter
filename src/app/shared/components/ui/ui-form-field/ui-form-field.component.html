@@ -1,0 +1,7 @@
+<div class="ui-field" [class.ui-field--inline]="inline">
+  <label class="ui-field__label" *ngIf="label" [attr.for]="forId || null">{{ label }}</label>
+  <div class="ui-field__control">
+    <ng-content></ng-content>
+  </div>
+  <p class="ui-field__hint" *ngIf="hint">{{ hint }}</p>
+</div>

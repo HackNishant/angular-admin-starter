@@ -1,0 +1,38 @@
+.ui-field {
+  margin-bottom: 1rem;
+}
+
+.ui-field--inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ui-field--inline .ui-field__label {
+  margin-bottom: 0;
+  order: 2;
+  color: var(--app-text);
+  font-weight: 500;
+}
+
+.ui-field--inline .ui-field__control {
+  order: 1;
+}
+
+.ui-field__label {
+  display: block;
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+  color: var(--app-muted);
+}
+
+.ui-field__control ::ng-deep .ui-input,
+.ui-field__control ::ng-deep select.ui-input {
+  width: 100%;
+}
+
+.ui-field__hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: var(--app-muted);
+}

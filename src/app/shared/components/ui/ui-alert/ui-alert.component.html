@@ -1,0 +1,9 @@
+<div class="ui-alert" [ngClass]="'ui-alert--' + variant" role="status">
+  <div class="ui-alert__icon" aria-hidden="true">{{ icon }}</div>
+  <div class="ui-alert__body">
+    <p class="ui-alert__title" *ngIf="title">{{ title }}</p>
+    <div class="ui-alert__msg">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

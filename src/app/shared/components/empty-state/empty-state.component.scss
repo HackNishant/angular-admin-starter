@@ -1,0 +1,19 @@
+.empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--app-border);
+  border-radius: 4px;
+  background: var(--app-surface-alt);
+}
+
+.empty__title {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.empty__message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--app-muted);
+}
