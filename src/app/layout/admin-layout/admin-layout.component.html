@@ -1,0 +1,35 @@
+<div class="shell" [class.shell--menu-open]="menuOpen">
+  <header class="header">
+    <button
+      type="button"
+      class="header__menu"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation"
+    >
+      Menu
+    </button>
+    <div class="header__brand">Internal Admin</div>
+    <div class="header__meta">Signed in as operator</div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar" [class.sidebar--open]="menuOpen">
+      <nav class="nav" (click)="closeMenu()">
+        <a routerLink="/admin/dashboard" routerLinkActive="nav__link--active" class="nav__link"
+          >Dashboard</a
+        >
+        <a routerLink="/admin/users" routerLinkActive="nav__link--active" class="nav__link">Users</a>
+        <a routerLink="/admin/settings" routerLinkActive="nav__link--active" class="nav__link"
+          >Settings</a
+        >
+      </nav>
+    </aside>
+
+    <div class="backdrop" *ngIf="menuOpen" (click)="closeMenu()" aria-hidden="true"></div>
+
+    <main class="main">
+      <app-ui-breadcrumb [items]="breadcrumbs"></app-ui-breadcrumb>
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
