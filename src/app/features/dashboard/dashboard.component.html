@@ -1,0 +1,39 @@
+<div class="page">
+  <app-ui-page-header
+    title="Dashboard"
+    subtitle="Quick snapshot for day-to-day admin work. Numbers are static placeholders for this starter."
+  ></app-ui-page-header>
+
+  <app-ui-alert variant="success" title="All systems nominal (mock)">
+    Alerts are just presentational components here — swap the copy or hook them to health checks when
+    you have real signals.
+  </app-ui-alert>
+
+  <div class="page__grid page__grid--2 dash-grid">
+    <div>
+      <div class="stat-row">
+        <app-ui-stat-tile
+          *ngFor="let s of stats"
+          [label]="s.label"
+          [value]="s.value"
+          [hint]="s.hint"
+        ></app-ui-stat-tile>
+      </div>
+    </div>
+    <div>
+      <app-ui-card title="Job queue depth">
+        <app-ui-progress-bar label="Synthetic backlog" [value]="62"></app-ui-progress-bar>
+        <p class="dash-note">
+          Progress bar is a dumb component: pass a 0–100 number from your metrics pipeline later.
+        </p>
+      </app-ui-card>
+    </div>
+  </div>
+
+  <app-ui-card title="Recent activity">
+    <app-empty-state
+      title="No recent events"
+      message="Hook this panel to your audit log or job queue when you wire up a backend."
+    ></app-empty-state>
+  </app-ui-card>
+</div>

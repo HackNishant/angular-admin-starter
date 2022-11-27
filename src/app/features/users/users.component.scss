@@ -1,0 +1,61 @@
+.users-card__inner {
+  padding: 0.75rem 1rem 0;
+}
+
+.users-card__tabs {
+  margin-bottom: 0.5rem;
+}
+
+.users-search {
+  min-width: 12rem;
+  max-width: 22rem;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.table th {
+  background: var(--app-surface-alt);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table__mono {
+  font-variant-numeric: tabular-nums;
+  color: var(--app-muted);
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.user-cell__name {
+  font-weight: 500;
+}
+
+@media (max-width: 520px) {
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    display: none;
+  }
+}

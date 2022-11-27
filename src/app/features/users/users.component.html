@@ -1,0 +1,90 @@
+<div class="page">
+  <app-ui-page-header
+    title="Users"
+    subtitle="Directory view backed by mock data in UsersService. Tabs, toolbar, and paginator are plain UI components."
+  >
+    <span uiPageActions>
+      <button type="button" appUiButton variant="ghost" size="sm" disabled title="Not wired in starter">
+        Export CSV
+      </button>
+    </span>
+  </app-ui-page-header>
+
+  <app-ui-alert variant="info" title="Mock data">
+    This screen is meant to show how a few reusable pieces fit together: toolbar filters (static),
+    segmented tabs, a table shell, badges, avatars, and paging.
+  </app-ui-alert>
+
+  <app-ui-card title="User directory" [padded]="false">
+    <div class="users-card__inner">
+      <app-ui-toolbar>
+        <div uiToolbarLeft>
+          <input
+            class="ui-input users-search"
+            type="search"
+            placeholder="Search users (UI only)"
+            disabled
+            aria-disabled="true"
+          />
+        </div>
+        <div uiToolbarRight>
+          <button type="button" appUiButton variant="secondary" size="sm" disabled>Add user</button>
+        </div>
+      </app-ui-toolbar>
+
+      <div class="users-card__tabs">
+        <app-ui-tabs
+          [tabs]="userTabs"
+          [activeId]="scope"
+          (tabChange)="onTabChange($event)"
+        ></app-ui-tabs>
+      </div>
+
+      <app-loading *ngIf="loading" label="Loading users…"></app-loading>
+
+      <ng-container *ngIf="!loading">
+        <app-empty-state
+          *ngIf="users.length === 0"
+          title="No users in this list"
+          message="Archived is intentionally empty in the mock so the empty state component has something to show."
+        ></app-empty-state>
+
+        <ng-container *ngIf="users.length > 0">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Last active</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let u of pagedUsers; trackBy: trackById">
+                  <td>
+                    <div class="user-cell">
+                      <app-ui-avatar [name]="u.name"></app-ui-avatar>
+                      <span class="user-cell__name">{{ u.name }}</span>
+                    </div>
+                  </td>
+                  <td>{{ u.email }}</td>
+                  <td>
+                    <app-ui-badge [variant]="roleVariant(u.role)">{{ u.role }}</app-ui-badge>
+                  </td>
+                  <td class="table__mono">{{ u.lastActive }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <app-ui-paginator
+            [page]="page"
+            [pageSize]="pageSize"
+            [total]="total"
+            (pageChange)="onPageChange($event)"
+          ></app-ui-paginator>
+        </ng-container>
+      </ng-container>
+    </div>
+  </app-ui-card>
+</div>

@@ -1,0 +1,35 @@
+<div class="page">
+  <app-ui-page-header
+    title="Settings"
+    subtitle="Template-driven form for local preferences. Nothing is written to disk."
+  ></app-ui-page-header>
+
+  <app-ui-alert variant="warning" title="Local-only form">
+    Values reset on refresh. Use this area to try out shared field styling and button variants before
+    you plug in a real settings API.
+  </app-ui-alert>
+
+  <app-ui-card title="Application">
+    <form (ngSubmit)="save()">
+      <app-ui-form-field label="Application name" forId="appName">
+        <input id="appName" class="ui-input" name="appName" [(ngModel)]="model.appName" />
+      </app-ui-form-field>
+
+      <app-ui-form-field label="Default timezone" forId="timezone" hint="Used for timestamps in mock screens.">
+        <select id="timezone" class="ui-input" name="timezone" [(ngModel)]="model.timezone">
+          <option *ngFor="let tz of timezones" [value]="tz">{{ tz }}</option>
+        </select>
+      </app-ui-form-field>
+
+      <app-ui-form-field label="Email alerts" forId="emailAlerts" [inline]="true">
+        <input id="emailAlerts" type="checkbox" name="emailAlerts" [(ngModel)]="model.emailAlerts" />
+      </app-ui-form-field>
+
+      <div class="settings-actions">
+        <button type="submit" appUiButton variant="primary">Save</button>
+        <button type="button" appUiButton variant="secondary" (click)="resetMock()">Reset</button>
+        <span class="settings-actions__hint" *ngIf="saved">Saved (mock)</span>
+      </div>
+    </form>
+  </app-ui-card>
+</div>
